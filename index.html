@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Project Manager Dashboard</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>PM Dashboard</h2>
+        <ul>
+            <li class="active">Dashboard</li>
+            <li>Projects</li>
+            <li>Tasks</li>
+            <li>Reports</li>
+        </ul>
+        <button id="toggleTheme">Toggle Theme</button>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+
+        <!-- Dashboard Section -->
+        <div id="dashboard-section" class="section active">
+            <header>
+                <h1>Project Overview</h1>
+                <button id="addProjectBtn">+ Add Project</button>
+            </header>
+
+            <!-- Stats -->
+            <section class="stats">
+                <div class="card">
+                    <h3>Total</h3>
+                    <p id="totalProjects">0</p>
+                </div>
+                <div class="card">
+                    <h3>Completed</h3>
+                    <p id="completedProjects">0</p>
+                </div>
+                <div class="card">
+                    <h3>Pending</h3>
+                    <p id="pendingProjects">0</p>
+                </div>
+            </section>
+
+            <!-- Search & Filter -->
+            <div class="controls">
+                <input type="text" id="searchProject" placeholder="Search project...">
+                <select id="filterStatus">
+                    <option value="All">All</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Pending">Pending</option>
+                </select>
+            </div>
+
+            <!-- Projects -->
+            <section class="projects" id="projectList"></section>
+
+            <!-- Chart -->
+            <section class="chart-container">
+                <canvas id="projectChart"></canvas>
+            </section>
+        </div>
+
+        <!-- Projects Section -->
+        <div id="projects-section" class="section">
+            <header>
+                <h1>All Projects</h1>
+                <button id="addProjectBtn2">+ Add Project</button>
+            </header>
+
+            <div class="controls">
+                <input type="text" id="searchProject2" placeholder="Search projects...">
+                <select id="filterStatus2">
+                    <option value="All">All Status</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Pending">Pending</option>
+                </select>
+            </div>
+
+            <section class="projects" id="allProjectList"></section>
+        </div>
+
+        <!-- Tasks Section -->
+        <div id="tasks-section" class="section">
+            <header>
+                <h1>All Tasks</h1>
+                <button id="addTaskBtn">+ Add Task</button>
+            </header>
+
+            <div class="controls">
+                <input type="text" id="searchTask" placeholder="Search tasks...">
+                <select id="filterTaskStatus">
+                    <option value="All">All Status</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Pending">Pending</option>
+                </select>
+            </div>
+
+            <section class="tasks" id="allTasksList"></section>
+        </div>
+
+        <!-- Teams Section -->
+        <div id="teams-section" class="section">
+            <header>
+                <h1>Team Management</h1>
+                <button id="addTeamBtn">+ Add Team</button>
+            </header>
+
+            <div class="controls">
+                <input type="text" id="searchTeam" placeholder="Search teams...">
+            </div>
+
+            <section class="teams" id="teamsList"></section>
+        </div>
+
+        <!-- Reports Section -->
+        <div id="reports-section" class="section">
+            <header>
+                <h1>Reports & Analytics</h1>
+            </header>
+
+            <div class="reports-grid">
+                <div class="report-card">
+                    <h3>Project Completion Rate</h3>
+                    <canvas id="completionChart"></canvas>
+                </div>
+                <div class="report-card">
+                    <h3>Task Distribution</h3>
+                    <canvas id="taskChart"></canvas>
+                </div>
+                <div class="report-card">
+                    <h3>Timeline Analysis</h3>
+                    <canvas id="timelineChart"></canvas>
+                </div>
+                <div class="report-card">
+                    <h3>Team Performance</h3>
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="projectModal">
+    <div class="modal-content">
+        <h2>Add Project</h2>
+        <input type="text" id="projectName" placeholder="Project Name">
+        <input type="date" id="projectDeadline">
+        <button id="saveProject">Save</button>
+        <button id="closeModal">Cancel</button>
+    </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
